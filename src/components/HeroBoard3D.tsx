@@ -17,7 +17,7 @@ export const HeroBoard3D: React.FC = () => {
     if (!container) return;
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2("#030305", 0.045);
+    scene.fog = new THREE.FogExp2("#050506", 0.045);
 
     const camera = new THREE.PerspectiveCamera(
       40,
@@ -34,27 +34,27 @@ export const HeroBoard3D: React.FC = () => {
     renderer.shadowMap.enabled = true;
     container.appendChild(renderer.domElement);
 
-    const ambient = new THREE.AmbientLight("#b8d4ff", 0.55);
-    const key = new THREE.DirectionalLight("#fff5dc", 2.0);
+    const ambient = new THREE.AmbientLight("#d4d4d8", 0.55);
+    const key = new THREE.DirectionalLight("#fffafa", 2.0);
     key.position.set(5, 8, 5);
     key.castShadow = true;
-    const blueRim = new THREE.PointLight("#38bdf8", 3.5, 16);
-    blueRim.position.set(-3, 3.2, -3.5);
-    const goldRim = new THREE.PointLight("#facc15", 2.4, 12);
-    goldRim.position.set(1.5, 2.8, 2.5);
-    scene.add(ambient, key, blueRim, goldRim);
+    const redRim = new THREE.PointLight("#dc2626", 2.5, 16);
+    redRim.position.set(-3, 3.2, -3.5);
+    const neutralRim = new THREE.PointLight("#e4e4e7", 1.5, 12);
+    neutralRim.position.set(1.5, 2.8, 2.5);
+    scene.add(ambient, key, redRim, neutralRim);
 
     const boardGroup = new THREE.Group();
     const frame = new THREE.Mesh(
       new THREE.BoxGeometry(8.6, 0.3, 8.6),
-      new THREE.MeshStandardMaterial({ color: "#060608", roughness: 0.35, metalness: 0.35 }),
+      new THREE.MeshStandardMaterial({ color: "#09090b", roughness: 0.35, metalness: 0.35 }),
     );
     frame.position.y = -0.17;
     frame.receiveShadow = true;
     boardGroup.add(frame);
 
-    const lightTex = getSquareTexture("matte_stone", "#3b3e47");
-    const darkTex = getSquareTexture("matte_stone", "#101116");
+    const lightTex = getSquareTexture("matte_stone", "#3a3a3e");
+    const darkTex = getSquareTexture("matte_stone", "#101012");
     const lightMat = new THREE.MeshStandardMaterial({ map: lightTex, roughness: 0.35 });
     const darkMat = new THREE.MeshStandardMaterial({ map: darkTex, roughness: 0.55 });
     const sqGeo = new THREE.BoxGeometry(1, 0.05, 1);
@@ -74,8 +74,8 @@ export const HeroBoard3D: React.FC = () => {
       map: createWorldGlobeTexture(),
       roughness: 0.35,
       metalness: 0.1,
-      emissive: new THREE.Color("#0284c7"),
-      emissiveIntensity: 0.22,
+      emissive: new THREE.Color("#7f1d1d"),
+      emissiveIntensity: 0.2,
     });
     const globe = new THREE.Mesh(new THREE.SphereGeometry(1.35, 36, 36), globeMat);
     globe.position.set(0, 2.4, -3.2);
@@ -84,7 +84,7 @@ export const HeroBoard3D: React.FC = () => {
 
     const orbitRing = new THREE.Mesh(
       new THREE.TorusGeometry(1.78, 0.025, 12, 64),
-      new THREE.MeshBasicMaterial({ color: "#38bdf8", transparent: true, opacity: 0.55 }),
+      new THREE.MeshBasicMaterial({ color: "#ef4444", transparent: true, opacity: 0.42 }),
     );
     orbitRing.position.copy(globe.position);
     orbitRing.rotation.x = Math.PI / 2.6;
@@ -110,7 +110,7 @@ export const HeroBoard3D: React.FC = () => {
     // Translucent golden Queen crown hologram floating above the Pawn
     const holoQueen = buildFunnyChessPiece("q", "w", {
       ...DEFAULT_PREFERENCES,
-      pieceColorTheme: "gold_cobalt",
+      pieceColorTheme: "ivory_obsidian",
       pieceMaterial: "metallic",
     });
     holoQueen.traverse((obj) => {
@@ -119,8 +119,8 @@ export const HeroBoard3D: React.FC = () => {
         const cloned = m.clone();
         cloned.transparent = true;
         cloned.opacity = 0.34;
-        cloned.emissive = new THREE.Color("#facc15");
-        cloned.emissiveIntensity = 0.65;
+        cloned.emissive = new THREE.Color("#dc2626");
+        cloned.emissiveIntensity = 0.48;
         (obj as THREE.Mesh).material = cloned;
       }
     });
@@ -132,9 +132,9 @@ export const HeroBoard3D: React.FC = () => {
     const beam = new THREE.Mesh(
       new THREE.PlaneGeometry(0.92, 0.92),
       new THREE.MeshBasicMaterial({
-        color: "#facc15",
+        color: "#dc2626",
         transparent: true,
-        opacity: 0.42,
+        opacity: 0.26,
         side: THREE.DoubleSide,
       }),
     );
@@ -186,7 +186,7 @@ export const HeroBoard3D: React.FC = () => {
   return (
     <div
       ref={mountRef}
-      className="h-full w-full min-h-[360px] overflow-hidden rounded-3xl border border-white/10 bg-black shadow-2xl shadow-black/80"
+      className="hero-board-canvas"
     />
   );
 };

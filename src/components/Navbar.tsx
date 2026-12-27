@@ -17,44 +17,46 @@ export const Navbar: React.FC<NavbarProps> = ({
   const { profile, logout } = useAuth();
 
   return (
-    <header className="sticky top-0 z-30 border-b border-white/10 bg-black/90 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        <Link to="/" className="flex items-center gap-2.5 group">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-neutral-900 text-white shadow-lg shadow-black/60 transition group-hover:scale-105 group-hover:border-white/30">
+    <header className="site-nav">
+      <div className="site-nav-inner">
+        <Link to="/" className="site-brand">
+          <div className="site-brand-mark">
             <Globe2 className="h-5 w-5" />
           </div>
           <div>
-            <div className="font-display text-sm font-extrabold tracking-wider text-white sm:text-base">
+            <div className="site-brand-title">
               YOU <span className="text-neutral-400">vs</span> THE WORLD
             </div>
-            <div className="hidden text-[10px] tracking-widest text-neutral-500 uppercase sm:block">
+            <div className="site-brand-subtitle">
               Asynchronous 3D Chess
             </div>
           </div>
         </Link>
 
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="site-nav-actions">
           <button
             type="button"
             onClick={onOpenCustomize}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-neutral-950 px-3 py-2 text-xs font-semibold text-neutral-300 transition hover:border-white/30 hover:text-white"
+            className="nav-button"
+            aria-label="Customize"
           >
-            <Palette className="h-4 w-4 text-neutral-300" />
+            <Palette className="h-4 w-4" />
             <span className="hidden sm:inline">Customize</span>
           </button>
 
           <button
             type="button"
             onClick={onOpenCreate}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-xs font-bold text-black shadow-md shadow-white/10 transition hover:bg-neutral-200"
+            className="nav-button nav-button-primary"
+            aria-label="New Game"
           >
             <Plus className="h-4 w-4" />
-            <span>New Game</span>
+            <span className="nav-game-label">New Game</span>
           </button>
 
           {profile ? (
             <div className="flex items-center gap-2">
-              <div className="hidden items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-300 md:inline-flex">
+              <div className="nav-profile">
                 <User className="h-3.5 w-3.5" />
                 <span>@{profile.username}</span>
               </div>
@@ -62,7 +64,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 type="button"
                 onClick={logout}
                 title="Log out"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-neutral-950 px-3 py-2 text-xs font-semibold text-neutral-300 transition hover:border-rose-500/40 hover:text-rose-200"
+                className="nav-button"
               >
                 <LogOut className="h-4 w-4" />
                 <span className="hidden sm:inline">Log Out</span>
@@ -72,10 +74,11 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => onOpenAuth("login")}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-neutral-950 px-3 py-2 text-xs font-semibold text-neutral-200 transition hover:border-white/40 hover:text-white"
+              className="nav-button"
+              aria-label="Log In / Join"
             >
-              <LogIn className="h-4 w-4 text-neutral-300" />
-              <span>Log In / Join</span>
+              <LogIn className="h-4 w-4" />
+              <span className="nav-auth-label">Log In / Join</span>
             </button>
           )}
         </div>

@@ -37,7 +37,7 @@ const AppShell: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#030305] text-neutral-100">
+    <div className="site-shell min-h-screen text-neutral-100">
       <Navbar
         onOpenAuth={handleOpenAuth}
         onOpenCreate={handleOpenCreate}
